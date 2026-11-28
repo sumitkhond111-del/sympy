@@ -655,9 +655,16 @@ def _sqrt_ratcomb(cs, args):
     def find(a):
         n = len(a)
         for i in range(n - 1):
+            if a[i].exp is not S.Half:
+                continue
+            s1 = a[i].base
             for j in range(i + 1, n):
-                s1 = a[i].base
+                if a[j].exp is not S.Half:
+                    continue
                 s2 = a[j].base
+                if not ((s1.is_positive and (s2.is_positive or s2.is_negative)) or
+                        (s1.is_negative and s2.is_positive)):
+                    continue
                 p = _mexpand(s1 * s2)
                 s = sqrtdenest(sqrt(p))
                 if s != sqrt(p):

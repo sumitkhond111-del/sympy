@@ -203,3 +203,13 @@ def test_issue_19914():
     assert _sqrt_numeric_denest(a, b, r, d2) == \
         sqrt(14)*I/2 + 3*sqrt(2)*I/2
     assert sqrtdenest(sqrt(-8-sqrt(63))) == sqrt(14)*I/2 + 3*sqrt(2)*I/2
+
+
+
+def test_issue_31283_sqrt_ratcomb_branch():
+    e1 = sqrt(-1 - sqrt(3)) + sqrt(-3 - 3*sqrt(3))
+    assert sqrtdenest(e1) == e1
+    e2 = sqrt(1 + sqrt(3)) + 1/sqrt(3 + 3*sqrt(3))
+    assert sqrtdenest(e2) == e2
+    e3 = -3*sqrt(-Rational(5, 2) + sqrt(3)*I/2) - 2*sqrt(Rational(5, 2) + sqrt(3)*I)
+    assert sqrtdenest(e3) == e3
