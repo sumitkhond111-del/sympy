@@ -4,6 +4,7 @@ from sympy.core.numbers import (I, Integer)
 from sympy.physics.quantum.innerproduct import InnerProduct
 from sympy.physics.quantum.dagger import Dagger
 from sympy.physics.quantum.state import Bra, Ket, StateBase
+from sympy.testing.pytest import raises
 
 
 def test_innerproduct():
@@ -70,3 +71,14 @@ def test_doit():
     assert InnerProduct(b, f).doit() == I
     assert InnerProduct(Dagger(f), Dagger(b)).doit() == -I
     assert InnerProduct(Dagger(f), f).doit() == Integer(1)
+
+
+def test_innerproduct_type_errors():
+    k = Ket('k')
+    b = Bra('b')
+    with raises(TypeError) as exc_info:
+        InnerProduct('invalid-bra', k)
+    assert "'invalid-bra'" in str(exc_info.value)
+    with raises(TypeError) as exc_info:
+        InnerProduct(b, 'invalid-ket')
+    assert "'invalid-ket'" in str(exc_info.value)
